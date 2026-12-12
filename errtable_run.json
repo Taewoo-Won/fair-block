@@ -1,0 +1,317 @@
+{
+ "at_utc": "2026-12-03T14:31Z",
+ "tokens": [
+  {
+   "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+   "symbol": "STONK",
+   "decimals": 9,
+   "price_usd": 0.05802135828,
+   "pools": 20,
+   "depth_usd": 1618135.0,
+   "rows": [
+    {
+     "size_usd": 1000,
+     "model_usd": 996.88,
+     "jupiter_usd": 1001.87,
+     "model_err_pct": -0.5,
+     "haircut_pct_jup": -0.19,
+     "jup_impact_pct": 0.008538941357018623,
+     "route_legs": 3
+    },
+    {
+     "size_usd": 10000,
+     "model_usd": 9913.73,
+     "jupiter_usd": 9940.62,
+     "model_err_pct": -0.27,
+     "haircut_pct_jup": 0.59,
+     "jup_impact_pct": 0.010100119939173771,
+     "route_legs": 4
+    },
+    {
+     "size_usd": 100000,
+     "model_usd": 93944.28,
+     "jupiter_usd": 94729.22,
+     "model_err_pct": -0.83,
+     "haircut_pct_jup": 5.27,
+     "jup_impact_pct": 0.056673708264429065,
+     "route_legs": 4
+    }
+   ]
+  },
+  {
+   "mint": "As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump",
+   "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+   "mint": "F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4",
+   "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+   "mint": "7K52aYQW9rWGjwZmQ7o2d1P6E7bji6hSMsqaLy5EcxLh",
+   "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+   "mint": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
+   "symbol": "SI",
+   "decimals": 6,
+   "price_usd": 0.01748686613,
+   "pools": 20,
+   "depth_usd": 487655.0,
+   "rows": [
+    {
+     "size_usd": 1000,
+     "model_usd": 995.46,
+     "jupiter_usd": 965.87,
+     "model_err_pct": 3.06,
+     "haircut_pct_jup": 3.41,
+     "jup_impact_pct": 0.022238556092977015,
+     "route_legs": 2
+    },
+    {
+     "size_usd": 10000,
+     "model_usd": 9774.56,
+     "jupiter_usd": 9370.25,
+     "model_err_pct": 4.31,
+     "haircut_pct_jup": 6.3,
+     "jup_impact_pct": 0.051441884980065064,
+     "route_legs": 4
+    },
+    {
+     "size_usd": 100000,
+     "model_usd": 82775.75,
+     "jupiter_usd": 80895.61,
+     "model_err_pct": 2.32,
+     "haircut_pct_jup": 19.1,
+     "jup_impact_pct": 0.18108746325667213,
+     "route_legs": 4
+    }
+   ]
+  },
+  {
+   "mint": "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ",
+   "symbol": "QI",
+   "decimals": 6,
+   "price_usd": 0.001117102348,
+   "pools": 20,
+   "depth_usd": 129154.0,
+   "rows": [
+    {
+     "size_usd": 1000,
+     "model_usd": 989.84,
+     "jupiter_usd": 974.08,
+     "model_err_pct": 1.62,
+     "haircut_pct_jup": 2.59,
+     "jup_impact_pct": 0.015633080435990827,
+     "route_legs": 2
+    },
+    {
+     "size_usd": 10000,
+     "model_usd": 9258.17,
+     "jupiter_usd": 9242.86,
+     "model_err_pct": 0.17,
+     "haircut_pct_jup": 7.57,
+     "jup_impact_pct": 0.06321318448225934,
+     "route_legs": 4
+    },
+    {
+     "size_usd": 100000,
+     "model_usd": 56220.28,
+     "jupiter_usd": 68836.56,
+     "model_err_pct": -18.33,
+     "haircut_pct_jup": 31.16,
+     "jup_impact_pct": 0.3085346151072148,
+     "route_legs": 4
+    }
+   ]
+  },
+  {
+   "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+   "symbol": "CLAUDIA",
+   "decimals": 6,
+   "price_usd": 0.01084671654,
+   "pools": 20,
+   "depth_usd": 479826.0,
+   "rows": [
+    {
+     "size_usd": 1000,
+     "model_usd": 995.43,
+     "jupiter_usd": 994.59,
+     "model_err_pct": 0.08,
+     "haircut_pct_jup": 0.54,
+     "jup_impact_pct": 0.006589529274662353,
+     "route_legs": 3
+    },
+    {
+     "size_usd": 10000,
+     "model_usd": 9771.36,
+     "jupiter_usd": 9778.41,
+     "model_err_pct": -0.07,
+     "haircut_pct_jup": 2.22,
+     "jup_impact_pct": 0.02332031116915261,
+     "route_legs": 3
+    },
+    {
+     "size_usd": 100000,
+     "model_usd": 82546.57,
+     "jupiter_usd": 86421.33,
+     "model_err_pct": -4.48,
+     "haircut_pct_jup": 13.58,
+     "jup_impact_pct": 0.13681309220170446,
+     "route_legs": 3
+    }
+   ]
+  },
+  {
+   "mint": "6aPXErchjfESVWejxNu4JWM4xdzCMSwooXtgZDrR4rtR",
+   "symbol": "TERMINUS",
+   "decimals": 6,
+   "price_usd": 0.0001256932124,
+   "pools": 20,
+   "depth_usd": 44957.0,
+   "rows": [
+    {
+     "size_usd": 1000,
+     "model_usd": 975.79,
+     "jupiter_usd": 963.77,
+     "model_err_pct": 1.25,
+     "haircut_pct_jup": 3.62,
+     "jup_impact_pct": 0.040610632267442444,
+     "route_legs": 4
+    },
+    {
+     "size_usd": 10000,
+     "model_usd": 8159.95,
+     "jupiter_usd": 6911.99,
+     "model_err_pct": 18.05,
+     "haircut_pct_jup": 30.88,
+     "jup_impact_pct": 0.31194249629195897,
+     "route_legs": 4
+    },
+    {
+     "size_usd": 100000,
+     "model_usd": 30936.5,
+     "jupiter_usd": 12525.03,
+     "model_err_pct": 147.0,
+     "haircut_pct_jup": 87.47,
+     "jup_impact_pct": 0.8753190487638826,
+     "route_legs": 4
+    }
+   ]
+  },
+  {
+   "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+   "symbol": "USELESS",
+   "decimals": 6,
+   "price_usd": 0.09331067122,
+   "pools": 20,
+   "depth_usd": 1716218.0,
+   "rows": [
+    {
+     "size_usd": 1000,
+     "model_usd": 996.92,
+     "jupiter_usd": 996.26,
+     "model_err_pct": 0.07,
+     "haircut_pct_jup": 0.37,
+     "jup_impact_pct": 0.0,
+     "route_legs": 1
+    },
+    {
+     "size_usd": 10000,
+     "model_usd": 9917.21,
+     "jupiter_usd": 9945.23,
+     "model_err_pct": -0.28,
+     "haircut_pct_jup": 0.55,
+     "jup_impact_pct": 0.0,
+     "route_legs": 4
+    },
+    {
+     "size_usd": 100000,
+     "model_usd": 94257.82,
+     "jupiter_usd": 97376.83,
+     "model_err_pct": -3.2,
+     "haircut_pct_jup": 2.62,
+     "jup_impact_pct": 0.02004461200162488,
+     "route_legs": 4
+    }
+   ]
+  },
+  {
+   "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+   "symbol": "TRUMP",
+   "decimals": 6,
+   "price_usd": 0.8421318758,
+   "pools": 20,
+   "depth_usd": 4089808.0,
+   "rows": [
+    {
+     "size_usd": 1000,
+     "model_usd": 997.26,
+     "jupiter_usd": 1002.23,
+     "model_err_pct": -0.5,
+     "haircut_pct_jup": -0.22,
+     "jup_impact_pct": 0.0017780827005660007,
+     "route_legs": 3
+    },
+    {
+     "size_usd": 10000,
+     "model_usd": 9950.67,
+     "jupiter_usd": 9987.9,
+     "model_err_pct": -0.37,
+     "haircut_pct_jup": 0.12,
+     "jup_impact_pct": 0.005205496828637871,
+     "route_legs": 4
+    },
+    {
+     "size_usd": 100000,
+     "model_usd": 97369.22,
+     "jupiter_usd": 96566.7,
+     "model_err_pct": 0.83,
+     "haircut_pct_jup": 3.43,
+     "jup_impact_pct": 0.039219238674548226,
+     "route_legs": 4
+    }
+   ]
+  },
+  {
+   "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+   "symbol": "JOB",
+   "decimals": 6,
+   "price_usd": 0.005290079752,
+   "pools": 13,
+   "depth_usd": 139562.0,
+   "rows": [
+    {
+     "size_usd": 1000,
+     "model_usd": 990.4,
+     "jupiter_usd": 990.86,
+     "model_err_pct": -0.05,
+     "haircut_pct_jup": 0.91,
+     "jup_impact_pct": 0.0027624537670265657,
+     "route_legs": 3
+    },
+    {
+     "size_usd": 10000,
+     "model_usd": 9308.05,
+     "jupiter_usd": 9255.92,
+     "model_err_pct": 0.56,
+     "haircut_pct_jup": 7.44,
+     "jup_impact_pct": 0.06845148167227366,
+     "route_legs": 4
+    },
+    {
+     "size_usd": 100000,
+     "model_usd": 58111.55,
+     "jupiter_usd": 56061.86,
+     "model_err_pct": 3.66,
+     "haircut_pct_jup": 43.94,
+     "jup_impact_pct": 0.43577348947434286,
+     "route_legs": 3
+    }
+   ]
+  },
+  {
+   "mint": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+   "error": "HTTP Error 429: Too Many Requests"
+  }
+ ]
+}

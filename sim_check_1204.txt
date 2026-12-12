@@ -1,0 +1,40 @@
+# sim_check 12/04 01:0x KST — mainnet simulateTransaction(sigVerify false). STONK 6GmAFS…, seller CQ42R8…, buyer 3yZVBT…
+## 300 STONK for 18 USDC
+ata match CQ42R8 6GmAFS True
+ata match 3yZVBT EPjFWd True
+signers ['3yZVBT1EJdoFJUShFmb1B6cJS1K7x5NpZjjEKGwa6NjL', 'CQ42R8uRiBFUhka99Ux3ahpqkWi1b6s9PiWbg4NJsEi5']
+{
+ "err": null,
+ "units": 18064,
+ "logs": [
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [1]",
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 782146 compute units",
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [1]",
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 782041 compute units",
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success"
+ ]
+}
+## 300 STONK for 5000 USDC (buyer short — whole tx must fail)
+ata match CQ42R8 6GmAFS True
+ata match 3yZVBT EPjFWd True
+signers ['3yZVBT1EJdoFJUShFmb1B6cJS1K7x5NpZjjEKGwa6NjL', 'CQ42R8uRiBFUhka99Ux3ahpqkWi1b6s9PiWbg4NJsEi5']
+{
+ "err": {
+  "InstructionError": [
+   3,
+   {
+    "Custom": 1
+   }
+  ]
+ },
+ "units": 18151,
+ "logs": [
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 782146 compute units",
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [1]",
+  "Program log: Error: insufficient funds",
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 192 of 782041 compute units",
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA failed: custom program error: 0x1"
+ ]
+}

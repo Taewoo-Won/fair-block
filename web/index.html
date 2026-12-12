@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fair Block — evidence-priced OTC for long-tail Solana tokens</title>
+<style>
+:root{--ink:#15181d;--mute:#5f6773;--line:#dcdfe4;--bg:#f4f2ec;--paper:#fff;--sell:#a8402c;--sellbg:#f2ddd7;--buy:#1d6b58;--buybg:#d6eae3;--mark:#2b4796;--deal:#15181d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:28px 20px 64px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:18px}
+h1{font-size:28px;letter-spacing:-.01em;margin:0}p.lede{color:var(--mute);margin:2px 0 0;max-width:560px}
+ol.steps{list-style:none;display:flex;gap:4px;margin:0;padding:0;font-size:12px;white-space:nowrap}
+ol.steps li{padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--mute);background:var(--paper)}
+ol.steps li.on{border-color:var(--ink);color:var(--ink);font-weight:600}ol.steps li.done{background:var(--ink);border-color:var(--ink);color:#fff}
+section{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin:0 0 14px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px;color:var(--mute);font-weight:600}h2 b{color:var(--ink)}
+label{display:block;font-size:12px;color:var(--mute);margin:8px 0 4px}
+input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:4px;font:13px ui-monospace,Menlo,monospace;background:#fbfbfa}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:2fr 1fr auto;gap:12px;align-items:end}
+button{padding:10px 16px;border:0;border-radius:4px;background:var(--ink);color:#fff;font:inherit;font-weight:500;cursor:pointer}
+button.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--ink)}button:disabled{opacity:.35;cursor:default}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tok{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin:16px 0 0;font-size:13px;color:var(--mute)}.tok b{font-size:22px;color:var(--ink)}
+.axis{position:relative;height:64px;margin:58px 0 30px;border-radius:3px;overflow:visible}
+.zone{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.zone.dump{left:0;background:repeating-linear-gradient(135deg,#efe9e5 0 6px,#e8e1dc 6px 12px);color:var(--sell)}
+.zone.fair{background:linear-gradient(90deg,var(--sellbg),#eef0f0 50%,var(--buybg));color:var(--ink);font-weight:600;border-left:2px solid var(--sell);border-right:2px solid var(--buy)}
+.zone.sweep{right:0;background:repeating-linear-gradient(135deg,#e5ece9 0 6px,#dce6e2 6px 12px);color:var(--buy)}
+.pin{position:absolute;top:-8px;bottom:-8px;width:2px;transform:translateX(-1px)}
+.pin span{position:absolute;transform:translateX(-50%);white-space:nowrap;font:12px ui-monospace,Menlo,monospace}
+.pin.lo span,.pin.hi span{top:82px}.pin.mk span{top:-20px}.pin.ag span{top:-20px;font-weight:700}
+.pin.ag{width:4px;transform:translateX(-2px);background:var(--deal)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.nums div{border-top:1px solid var(--line);padding-top:8px;font-size:13px;color:var(--mute)}
+.nums b{display:block;font-size:21px;color:var(--ink);font-variant-numeric:tabular-nums}.nums b.ok{color:var(--buy)}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--ink)}
+.small{font-size:12px;color:var(--mute)}.ok{color:var(--buy)}.bad{color:var(--sell)}code{font-size:12px;word-break:break-all}
+.ticket{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:14px;margin:4px 0 10px}.ticket dt{color:var(--mute)}.ticket dd{margin:0;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.chip{font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line)}
+.chip.yes{background:var(--buybg);border-color:var(--buy);color:var(--buy)}.chip.no{background:var(--sellbg);border-color:var(--sell);color:var(--sell)}
+footer{font-size:12px;color:var(--mute);margin-top:18px}footer a{color:inherit}
+@media(max-width:640px){.row,.row3,.nums{grid-template-columns:1fr}header{flex-direction:column;align-items:flex-start}}
+</style></head><body><main>
+<header><div><h1>Fair Block</h1>
+<p class="lede">Price a large trade of a thin Solana token on evidence, then settle it in one transaction that both wallets must sign.</p></div>
+<ol class="steps"><li id="st1" class="on">1 Measure</li><li id="st2">2 Agree</li><li id="st3">3 Sign &amp; settle</li></ol></header>
+
+<section id="s-band"><h2>1 · <b>Measure</b> what the pools would do to this block</h2>
+ <div class="row3"><div><label>Token mint</label><input id="mint" value="6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx"></div>
+ <div><label>Block size (USD at CoinGecko price)</label><input id="size" value="100000"></div>
+ <button id="go">Measure fair band</button></div>
+ <div id="bandout"></div>
+</section>
+
+<section id="s-deal" hidden><h2>2 · <b>Agree</b> a price inside the band</h2>
+ <label>Agreed price (USD per token) — drag; every price inside the band beats the pools for both sides</label>
+ <input type="range" id="slide" min="0" max="1000" value="500">
+ <div class="row"><div><label>Agreed price</label><input id="price"></div><div><label>Quantity (tokens)</label><input id="qty"></div></div>
+ <div class="row"><div><label>Seller wallet</label><input id="seller" placeholder="sends the tokens"></div><div><label>Buyer wallet</label><input id="buyer" placeholder="sends USDC, pays the fee"></div></div>
+ <div class="acts"><button class="ghost" id="conn">Connect wallet</button><button id="mk">Create deal link</button></div>
+</section>
+
+<section id="s-sign" hidden><h2>3 · <b>Sign &amp; settle</b> — one transaction, both signatures, or nothing moves</h2><div id="dealout"></div>
+ <div class="acts"><button class="ghost" id="nonce" title="Buyer pays ~0.0015 SOL rent once; signatures then never expire">Buyer: enable durable nonce</button><button id="build">Build settlement transaction</button><button id="sign" disabled>Sign with my wallet</button></div></section>
+<footer>Price and pool data provided by <a href="https://www.coingecko.com">CoinGecko</a> (GeckoTerminal on-chain API) · Pool quotes: Jupiter · Settlement: Solana SPL Token program. Not financial advice.</footer>
+</main>
+<script src="fairblock.js"></script>
+<script>
+const $=id=>document.getElementById(id), fmt=(x,d=6)=>Number(x).toPrecision(d), usd=x=>(x<0?'−$':'$')+Math.abs(Math.round(x)).toLocaleString(), fq=x=>Number(x).toLocaleString(undefined,{maximumFractionDigits:6});
+const wallets=[];let wallet=null,account=null,deal=null,band=null;
+window.addEventListener('wallet-standard:register-wallet',e=>e.detail({register:w=>wallets.push(w)}));
+window.dispatchEvent(new CustomEvent('wallet-standard:app-ready',{detail:{register:w=>wallets.push(w)}}));
+const b64=u=>btoa(String.fromCharCode(...u)), unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+// Two ways to run: with server.py (keys and deals on the server) or as a static page (GitHub Pages):
+// then fairblock.js does the same steps in the browser and the deal travels in the link (#d=…).
+const STATIC=location.protocol==='file:'||location.hostname.endsWith('github.io')||new URLSearchParams(location.search).has('static');
+async function local(p,o){const b=o&&o.body?JSON.parse(o.body):{},u=new URL(p,'https://x'),seg=u.pathname.split('/'),cp=x=>JSON.parse(JSON.stringify(x));
+ if(u.pathname==='/api/band')return FB.band(u.searchParams.get('mint'),+u.searchParams.get('size_usd'));
+ if(u.pathname==='/api/deal')return FB.createDeal({...b,band});
+ const d=cp(deal);if(seg[4]==='tx')return FB.buildTx(d);if(seg[4]==='nonce')return FB.buildNonce(d);
+ if(seg[4]==='sign')return FB.addSigned(d,b.signed_b64,b.which==='nonce'?'nonce_tx':'tx');return d}
+async function api(p,o){if(STATIC)return local(p,o);const r=await fetch(p,o);const j=await r.json();if(!r.ok)throw new Error(j.error);return j}
+
+function axisOf(b){const lo=Math.min(b.sell_px,b.mark_usd),hi=Math.max(b.buy_px,b.mark_usd),pad=(hi-lo)*0.35;
+ return v=>Math.max(0,Math.min(100,100*(v-(lo-pad))/((hi+pad)-(lo-pad))))}
+function steps(n){[1,2,3].forEach(i=>$('st'+i).className=i<n?'done':i===n?'on':'')}
+function drawBand(b,agreed){
+ const x=axisOf(b),L=x(b.sell_px),R=x(b.buy_px),q=$('size').value/b.mark_usd,p=agreed??b.otc_px;
+ $('bandout').innerHTML=`<div class="tok"><b>${b.symbol}</b><span>CoinGecko ${fmt(b.mark_usd,4)} USD</span><span>block ${Math.round(q).toLocaleString()} tokens ≈ ${usd(b.size_usd)}</span><span>measured ${b.measured_at?new Date(b.measured_at*1000).toLocaleTimeString():''}</span></div>
+ <div class="axis"><div class="zone dump" style="width:${L}%">dump</div><div class="zone fair" style="left:${L}%;width:${R-L}%">fair band</div><div class="zone sweep" style="width:${100-R}%">sweep</div>
+  <div class="pin lo" style="left:${L}%;background:var(--sell)"><span class="bad">pool bid ${fmt(b.sell_px,4)}</span></div>
+  <div class="pin mk" style="left:${x(b.mark_usd)}%;background:var(--mark)"><span style="color:var(--mark)">CoinGecko ${fmt(b.mark_usd,4)}</span></div>
+  <div class="pin hi" style="left:${R}%;background:var(--buy)"><span class="ok">pool ask ${fmt(b.buy_px,4)}</span></div>
+  ${agreed!=null?`<div class="pin ag" style="left:${x(p)}%"><span style="top:-38px">deal ${fmt(p,4)}</span></div>`:''}</div>
+ <div class="nums"><div>Band width<b>${b.band_width_pct}%</b>of CoinGecko price</div>
+ <div>Pool impact<b>${(100*b.jup_impact_pct.sell).toFixed(1)}% / ${(100*b.jup_impact_pct.buy).toFixed(1)}%</b>sell / buy (Jupiter)</div>
+ <div>Seller keeps vs dumping<b class="ok">${usd((p-b.sell_px)*q)}</b>at ${fmt(p,4)}</div>
+ <div>Buyer saves vs sweeping<b class="ok">${usd((b.buy_px-p)*q)}</b>at ${fmt(p,4)}</div></div>
+ <p class="small">Selling the whole block into the pools returns ${fmt(b.sell_px,4)} per token; ${b.buy_mode==='exact_out' ? 'buying the same quantity costs' : 'buying the same dollar size costs (this pool has no exact-quantity route)'} ${fmt(b.buy_px,4)} per token (live Jupiter quotes, ${b.buy_mode.replace(/_/g,' ')}). Any price between leaves both sides better off than the pools.</p>`;
+}
+function slideTo(){const t=$('slide').value/1000,p=band.sell_px+t*(band.buy_px-band.sell_px);$('price').value=fmt(p,6);drawBand(band,p)}
+$('slide').oninput=slideTo;
+$('go').onclick=async()=>{$('go').disabled=true;try{band=await api(`/api/band?mint=${$('mint').value}&size_usd=${$('size').value}`);drawBand(band);
+ $('qty').value=fmt($('size').value/band.mark_usd,8);$('s-deal').hidden=false;steps(2);slideTo()}catch(e){$('bandout').textContent=e.message}$('go').disabled=false};
+$('conn').onclick=async()=>{wallet=wallets.find(w=>w.features['solana:signTransaction']);if(!wallet)return alert('No Solana wallet found (Phantom, Solflare, Backpack…)');
+ const r=await wallet.features['standard:connect'].connect();account=r.accounts[0];$('conn').textContent='Connected '+account.address.slice(0,4)+'…'+account.address.slice(-4)};
+function showDeal(d){deal=d;$('s-sign').hidden=false;history.replaceState(0,'',STATIC?location.pathname+location.search+FB.toLink(d):'/deal/'+d.id);steps(d.status==='sent'?4:3);
+ const t=d.tx,sim=t&&t.simulation,signed=(t&&t.signed_by)||[],chip=(who,a)=>`<span class="chip ${signed.includes(a)?'yes':''}">${signed.includes(a)?'✓':'○'} ${who} ${a.slice(0,4)}…${a.slice(-4)}</span>`;
+ $('dealout').innerHTML=`<dl class="ticket"><dt>Deal</dt><dd><code>${d.id}</code> · ${STATIC?'copy this page’s link to the other side after each signature — the deal and signatures travel in the link':'share this page with the other side'}</dd>
+ <dt>Seller sends</dt><dd>${fq(d.qty)} ${d.symbol}</dd><dt>Buyer sends</dt><dd>${d.usdc.toLocaleString()} USDC (${fmt(d.price_usd,6)} per token)</dd>
+ <dt>Evidence</dt><dd class="${d.in_band?'ok':'bad'}">${d.in_band?'Inside':'Outside'} the measured band [${fmt(d.band.sell_px,4)}, ${fmt(d.band.buy_px,4)}] · seller ${usd(d.seller_saves_usd)} vs dumping · buyer ${usd(d.buyer_saves_usd)} vs sweeping</dd></dl>
+ <div class="chips"><span class="chip">${d.status}</span>${t?chip('buyer',d.buyer)+chip('seller',d.seller):''}
+ ${sim?`<span class="chip ${sim.err?'no':'yes'}">mainnet simulation ${sim.err?'failed':'ok · '+sim.units+' CU'}</span>`:''}
+ ${d.nonce_tx&&d.nonce_tx.signature?`<span class="chip yes">durable nonce ${d.nonce_tx.address.slice(0,6)}… · no expiry</span>`:''}
+ ${d.signature?`<a class="chip yes" href="https://solscan.io/tx/${d.signature}">settled ${d.signature.slice(0,12)}…</a>`:''}</div>
+ ${sim?`<p class="small ${sim.err?'bad':''}">${sim.why||''}</p>`:''}`;
+ $('sign').disabled=!(t&&account&&t.signers.includes(account.address)&&d.status==='signing');
+ $('nonce').disabled=!(account&&account.address===d.buyer&&!(d.nonce_tx&&d.nonce_tx.signature))}
+$('mk').onclick=async()=>{try{showDeal(await api('/api/deal',{method:'POST',body:JSON.stringify({mint:$('mint').value,seller:$('seller').value,buyer:$('buyer').value,qty:$('qty').value,price_usd:$('price').value})}))}catch(e){alert(e.message)}};
+$('nonce').onclick=async()=>{try{let d=await api(`/api/deal/${deal.id}/nonce`,{method:'POST'});
+ const [o]=await wallet.features['solana:signTransaction'].signTransaction({account,chain:'solana:mainnet',transaction:unb64(d.nonce_tx.tx_b64)});
+ showDeal(await api(`/api/deal/${deal.id}/sign`,{method:'POST',body:JSON.stringify({which:'nonce',signed_b64:b64(o.signedTransaction)})}))}catch(e){alert(e.message)}};
+$('build').onclick=async()=>{try{showDeal(await api(`/api/deal/${deal.id}/tx`,{method:'POST'}))}catch(e){alert(e.message)}};
+$('sign').onclick=async()=>{const [o]=await wallet.features['solana:signTransaction'].signTransaction({account,chain:'solana:mainnet',transaction:unb64(deal.tx.tx_b64)});
+ try{showDeal(await api(`/api/deal/${deal.id}/sign`,{method:'POST',body:JSON.stringify({signed_b64:b64(o.signedTransaction)})}))}catch(e){alert(e.message)}};
+if(STATIC&&FB.fromLink(location.hash)){const d=FB.fromLink(location.hash);$('mint').value=d.mint;band=d.band;showDeal(d)}
+else if(location.pathname.startsWith('/deal/'))api('/api/deal/'+location.pathname.split('/')[2]).then(d=>{$('mint').value=d.mint;showDeal(d)});
+setInterval(()=>{if(!STATIC&&deal&&deal.status==='signing')api('/api/deal/'+deal.id).then(showDeal)},4000);
+</script></body></html>

@@ -1,0 +1,17 @@
+{
+ "rent_lamports": 1056640,
+ "signers": [
+  "3yZVBT1EJdoFJUShFmb1B6cJS1K7x5NpZjjEKGwa6NjL",
+  "HUJu893rDX9AVecPqL8c84APpXXt7N2Qehg8rak6HTHg"
+ ],
+ "err": null,
+ "units": 300,
+ "logs": [
+  "Program 11111111111111111111111111111111 invoke [1]",
+  "Program 11111111111111111111111111111111 success",
+  "Program 11111111111111111111111111111111 invoke [1]",
+  "Program 11111111111111111111111111111111 success"
+ ]
+}
+# devnet_e2e setup layout — mainnet simulation (create mint + ATA + mint_to)
+{"err": null, "units": 13984}
