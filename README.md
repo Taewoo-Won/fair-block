@@ -32,7 +32,7 @@ Live data, captured 2026-12-04 KST (STONK, $100k block).
 3. A 300-token deal between two real mainnet wallets: the settlement transaction passes a mainnet simulation (18,064 compute units) before anyone signs.
 
 ## Live demo
-**{{LIVE_URL}}** — the same page as a static site (GitHub Pages, `.github/workflows/pages.yml`). With no server, the browser does every step itself (`web/fairblock.js`): CoinGecko on-chain API (public GeckoTerminal endpoints), Jupiter quotes and a public Solana RPC (PublicNode — `api.mainnet-beta.solana.com` refuses browser origins; override with `?rpc=<url>`). The deal and the collected signatures travel inside the link (`#d=…`): after you sign, send the page link to the other side. `tests/test_js_parity.py` checks that the browser builds byte-for-byte the same transactions as `soltx.py`.
+**https://taewoo-won.github.io/fair-block/** — the same page as a static site (GitHub Pages, `.github/workflows/pages.yml`). With no server, the browser does every step itself (`web/fairblock.js`): CoinGecko on-chain API (public GeckoTerminal endpoints), Jupiter quotes and a public Solana RPC (PublicNode — `api.mainnet-beta.solana.com` refuses browser origins; override with `?rpc=<url>`). The deal and the collected signatures travel inside the link (`#d=…`): after you sign, send the page link to the other side. `tests/test_js_parity.py` checks that the browser builds byte-for-byte the same transactions as `soltx.py`.
 
 ## Run it
 Python 3.10+ only — no packages to install.
